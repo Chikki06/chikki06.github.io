@@ -17,7 +17,11 @@
       "Coursework: ML Sys, Distributed Sys, Algorithms, HFT Technology (C++), Sys Programming (C), Data Structures (C++), Abstract Linear Algebra, Computer Vision (Python), Computer Architecture",
       "SP27: Advanced Performance Engineering, Compilers, Applied Parallel Programming (C++), Computer Sys Organization"
     ],
-    "tags": ["computer-science", "mathematics", "uiuc"]
+    "tags": [
+      "computer-science",
+      "mathematics",
+      "uiuc"
+    ]
   },
   {
     "id": "2024-cisl-career",
@@ -99,7 +103,113 @@
         "label": "Full demo on YouTube"
       }
     },
-    "tags": ["research", "vision", "systems"]
+    "tags": [
+      "research",
+      "vision",
+      "systems"
+    ]
+  },
+  {
+    "id": "2026-pathy",
+    "type": "project",
+    "year": 2026,
+    "dateLabel": "Oct 2026",
+    "title": "Pathy",
+    "summary": "Ashby Prize Hackathon — voice-native, viewer-centric platform for pathologists to interact with pathology foundation models.",
+    "intensity": "technical",
+    "project": {
+      "id": "pathy",
+      "title": "Pathy",
+      "subtitle": "Ashby Prize Hackathon · Team of 3 (CS + BioE)",
+      "shortDescription": "Voice-native whole-slide viewer that lets pathologists drive foundation-model tools by speech instead of Python scripts or chatbots.",
+      "hasDetails": true,
+      "links": [
+        {
+          "label": "Poster",
+          "url": "/pdfs/pathy.pdf"
+        },
+        {
+          "label": "Live Inference",
+          "url": "https://www.youtube.com/watch?v=Pbu65OWJx3c"
+        },
+        {
+          "label": "Prostate Demo",
+          "url": "https://youtu.be/_ttwiZAfp1Y"
+        },
+        {
+          "label": "Breast Demo",
+          "url": "https://youtu.be/x4XZMkL3klI"
+        }
+      ],
+      "tags": [
+        "FastAPI",
+        "React",
+        "MUSK",
+        "CONCH",
+        "Qwen3",
+        "Granite"
+      ],
+      "features": [
+        {
+          "title": "Voice-native tool calling",
+          "description": "Granite 4.0-1B speech-to-text with clinical vocab biasing (0.017 WER) feeds Qwen3-4B-Instruct, which selects from a closed set of pathology tools; Kokoro-82M speaks results back."
+        },
+        {
+          "title": "Whole-slide viewer first",
+          "description": "OpenSeadragon viewer keeps the full tissue front and center with segmentation overlays, region annotation boxes, automatic regions for review, and integrated case notes and reporting."
+        },
+        {
+          "title": "Lightweight heads on frozen encoders",
+          "description": "Trained decoders and probes on frozen MUSK/CONCH features: CONCH 0.658 mIoU on BCSS breast segmentation, and MUSK + decoder within ~0.5% of fine-tuned CellViT on PanNuke."
+        },
+        {
+          "title": "Benchmarked robustness & STT",
+          "description": "Stress-tested probes under blur, scale shift, and context ablation, and compared seven speech-to-text engines on 36 synthetic pathology voice clips."
+        }
+      ],
+      "technologies": [
+        "FastAPI",
+        "React",
+        "Zustand",
+        "OpenSeadragon",
+        "SQLite",
+        "MUSK",
+        "CONCH",
+        "Qwen3",
+        "Granite",
+        "Kokoro"
+      ],
+      "demo": {
+        "src": "/assets/pathy-live.webm",
+        "href": "https://www.youtube.com/watch?v=Pbu65OWJx3c",
+        "label": "Live Inference",
+        "playbackRate": 2
+      },
+      "demos": [
+        {
+          "src": "/assets/pathy-live.webm",
+          "href": "https://www.youtube.com/watch?v=Pbu65OWJx3c",
+          "label": "Live Inference",
+          "playbackRate": 2
+        },
+        {
+          "src": "/assets/pathy-prostate.webm",
+          "href": "https://youtu.be/_ttwiZAfp1Y",
+          "label": "Prostate Demo"
+        },
+        {
+          "src": "/assets/pathy-breast.webm",
+          "href": "https://youtu.be/x4XZMkL3klI",
+          "label": "Breast Demo"
+        }
+      ]
+    },
+    "tags": [
+      "hackathon",
+      "voice",
+      "ml",
+      "pathology"
+    ]
   },
   {
     "id": "2026-hft-arbitrage",
@@ -121,7 +231,13 @@
           "url": "https://github.com/Chikki06/etf-holding-pipeline"
         }
       ],
-      "tags": ["C++", "Python", "ArcticDB", "CME", "NASDAQ"],
+      "tags": [
+        "C++",
+        "Python",
+        "ArcticDB",
+        "CME",
+        "NASDAQ"
+      ],
       "features": [
         {
           "title": "Team-led pipeline",
@@ -151,7 +267,11 @@
         "label": "Repo"
       }
     },
-    "tags": ["hft", "systems", "finance"]
+    "tags": [
+      "hft",
+      "systems",
+      "finance"
+    ]
   },
   {
     "id": "2026-synapse",
@@ -173,7 +293,13 @@
           "url": "https://devpost.com/software/synapse-dx7hcr"
         }
       ],
-      "tags": ["Cloudflare", "Convex", "Hume AI", "ElevenLabs", "Gemini"],
+      "tags": [
+        "Cloudflare",
+        "Convex",
+        "Hume AI",
+        "ElevenLabs",
+        "Gemini"
+      ],
       "features": [
         {
           "title": "Edge sandboxes",
@@ -197,7 +323,11 @@
         "label": "Devpost (demo embedded)"
       }
     },
-    "tags": ["hackathon", "voice", "ml"]
+    "tags": [
+      "hackathon",
+      "voice",
+      "ml"
+    ]
   },
   {
     "id": "2026-philosophy-club",
@@ -220,7 +350,10 @@
         "url": "https://docs.google.com/presentation/d/1CpV94w-TsHhXHTX07ijKDcQniKBuesQEzMnIMD-YIz4/edit?usp=drivesdk"
       }
     ],
-    "tags": ["leadership", "philosophy"]
+    "tags": [
+      "leadership",
+      "philosophy"
+    ]
   },
   {
     "id": "2026-portfolio-site",
@@ -246,7 +379,12 @@
           "url": "/3"
         }
       ],
-      "tags": ["R3F", "GSAP", "Three.js", "Vite"],
+      "tags": [
+        "R3F",
+        "GSAP",
+        "Three.js",
+        "Vite"
+      ],
       "features": [
         {
           "title": "Scroll-scrubbed path",
@@ -275,7 +413,11 @@
         "label": "Live site"
       }
     },
-    "tags": ["web", "3d", "portfolio"]
+    "tags": [
+      "web",
+      "3d",
+      "portfolio"
+    ]
   },
   {
     "id": "2025-aerocast-project",
@@ -297,7 +439,13 @@
           "url": "https://github.com/Chikki06/aerocast"
         }
       ],
-      "tags": ["LSTM", "XGBoost", "Random Forest", "Azure ML", "NASA TEMPO"],
+      "tags": [
+        "LSTM",
+        "XGBoost",
+        "Random Forest",
+        "Azure ML",
+        "NASA TEMPO"
+      ],
       "features": [
         {
           "title": "Multi-model forecasting",
@@ -308,14 +456,24 @@
           "description": "NASA TEMPO satellite inputs power a multi-pollutant air-quality dashboard for prediction and exploration."
         }
       ],
-      "technologies": ["LSTM", "Random Forest", "XGBoost", "Azure ML", "NASA TEMPO"],
+      "technologies": [
+        "LSTM",
+        "Random Forest",
+        "XGBoost",
+        "Azure ML",
+        "NASA TEMPO"
+      ],
       "demo": {
         "src": "/assets/aerocast.webm",
         "href": "https://github.com/Chikki06/aerocast",
         "label": "Repo"
       }
     },
-    "tags": ["ml", "time-series", "azure-ml"]
+    "tags": [
+      "ml",
+      "time-series",
+      "azure-ml"
+    ]
   },
   {
     "id": "2025-eins",
@@ -342,7 +500,12 @@
           "url": "https://github.com/Chikki06/Eins"
         }
       ],
-      "tags": ["Rust", "tokio-tungstenite", "egui", "WebSocket"],
+      "tags": [
+        "Rust",
+        "tokio-tungstenite",
+        "egui",
+        "WebSocket"
+      ],
       "features": [
         {
           "title": "LAN multiplayer",
@@ -353,9 +516,18 @@
           "description": "egui frontend with custom Uno-like rules and state handling on both client and server."
         }
       ],
-      "technologies": ["Rust", "tokio-tungstenite", "egui", "WebSocket"]
+      "technologies": [
+        "Rust",
+        "tokio-tungstenite",
+        "egui",
+        "WebSocket"
+      ]
     },
-    "tags": ["rust", "systems", "games"]
+    "tags": [
+      "rust",
+      "systems",
+      "games"
+    ]
   },
   {
     "id": "2023-machani-robotics",
@@ -371,6 +543,11 @@
       "Worked on humanoid facial animation and TTS in Docker-based Python services.",
       "Contributed to facial detection and tracking work using PyTorch."
     ],
-    "tags": ["grpc", "docker", "pytorch", "robotics"]
+    "tags": [
+      "grpc",
+      "docker",
+      "pytorch",
+      "robotics"
+    ]
   }
 ]

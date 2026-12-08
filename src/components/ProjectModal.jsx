@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import HoverDemoVideo, { resolveDemo } from "./HoverDemoVideo.jsx";
+import HoverDemoVideo, { resolveDemos } from "./HoverDemoVideo.jsx";
 import OutboundLink from "./OutboundLink.jsx";
 
 const ACCENT = "#FF0000";
@@ -53,9 +53,10 @@ export default function ProjectModal({ project, isOpen, onClose }) {
     features.length === 0 && Array.isArray(project.highlights) ? project.highlights : [];
   const technologies = project.technologies || project.tags || [];
   const links = project.links || [];
-  const demo = resolveDemo(project);
+  const demos = resolveDemos(project);
+  const demo = demos[0] || null;
   const images = Array.isArray(project.images) ? project.images : [];
-  const hasMedia = Boolean(demo) || images.length > 0;
+  const hasMedia = demos.length > 0 || images.length > 0;
 
   return createPortal(
     <div
@@ -172,20 +173,21 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
             {hasMedia && (
               <aside className="order-first space-y-3 md:order-none md:sticky md:top-0">
-                {demo && (
-                  <>
+                {demos.map((item) => (
+                  <div key={item.src} className="space-y-1.5">
                     <HoverDemoVideo
-                      src={demo.src}
-                      href={demo.href}
-                      title={demo.label || project.title}
+                      src={item.src}
+                      href={item.href}
+                      playbackRate={item.playbackRate}
+                      title={item.label || project.title}
                     />
-                    {demo.href && demo.label && (
+                    {item.label && (
                       <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-500 md:text-xs">
-                        Click video → {demo.label}
+                        {item.href ? `Click video → ${item.label}` : item.label}
                       </p>
                     )}
-                  </>
-                )}
+                  </div>
+                ))}
                 {images.map((img) => (
                   <div
                     key={img.src}

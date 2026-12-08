@@ -1,4 +1,4 @@
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "../BrandIcons.jsx";
 
 /** Editable HTML source for the contact letter. Baked to a mesh at runtime. */
 export default function LetterFace({ data }) {

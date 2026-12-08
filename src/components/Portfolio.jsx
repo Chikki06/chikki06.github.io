@@ -1,9 +1,10 @@
 import OutboundLink from "./OutboundLink.jsx";
-import HoverDemoVideo, { resolveDemo } from "./HoverDemoVideo.jsx";
+import HoverDemoVideo, { resolveDemos } from "./HoverDemoVideo.jsx";
 import ProjectModal from "./ProjectModal.jsx";
 import { useContent } from "../hooks/useContent.js";
 import { usePrefetchStoryAssets } from "../hooks/usePrefetchStoryAssets.js";
-import { Mail, Linkedin, Github } from "lucide-react";
+import { Mail } from "lucide-react";
+import { Linkedin, Github } from "./BrandIcons.jsx";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 const ACCENT = "#FF0000";
@@ -35,6 +36,7 @@ function detailFromNode(node) {
     return {
       ...node.project,
       demo: node.project.demo || node.demo,
+      demos: node.project.demos || node.demos,
       images: node.project.images || node.images || [],
     };
   }
@@ -42,6 +44,7 @@ function detailFromNode(node) {
     return {
       ...node.detail,
       demo: node.detail.demo || node.demo,
+      demos: node.detail.demos || node.demos,
       images: node.detail.images || node.images || [],
     };
   }
@@ -49,7 +52,7 @@ function detailFromNode(node) {
 }
 
 function demoFromNode(node) {
-  return resolveDemo(node?.project) || resolveDemo(node?.detail) || resolveDemo(node);
+  return resolveDemos(node?.project)[0] || resolveDemos(node?.detail)[0] || resolveDemos(node)[0] || null;
 }
 
 /** Ongoing roles ("Present") group under the current calendar year. */
@@ -101,6 +104,7 @@ function NodeMedia({ node, demo, clipScroll = false, mediaEnabled = true }) {
           <HoverDemoVideo
             src={demo.src}
             href={demo.href}
+            playbackRate={demo.playbackRate}
             title={demo.label || node.title || "Demo"}
             compact
             enabled={mediaEnabled}

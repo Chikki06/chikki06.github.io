@@ -46,6 +46,8 @@ function resolveNodeDemo(node) {
   const fromDetail = node?.detail?.demo;
   if (fromDetail?.src) return fromDetail;
   if (node?.demo?.src) return node.demo;
+  const playlist = node?.project?.demos || node?.detail?.demos || node?.demos;
+  if (Array.isArray(playlist) && playlist[0]?.src) return playlist[0];
   const id = node?.project?.id;
   return id && DEMO_BY_PROJECT_ID[id] ? DEMO_BY_PROJECT_ID[id] : null;
 }

@@ -1,4 +1,5 @@
-import { Mail, Linkedin, Github } from "lucide-react";
+import { Mail } from "lucide-react";
+import { Linkedin, Github } from "./BrandIcons.jsx";
 import research from "../../content/research.json";
 import OutboundLink from "./OutboundLink.jsx";
 

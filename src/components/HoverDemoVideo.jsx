@@ -5,7 +5,7 @@ import { getCachedDemoSrc } from "../lib/demoVideoCache.js";
 export function resolveDemo(source) {
   if (!source) return null;
   if (typeof source === "string") {
-    return { src: source, href: null, label: "Demo" };
+    return { src: source, href: null, label: "Demo", playbackRate: 1 };
   }
   const demo = source.demo || null;
   if (demo?.src) {
@@ -13,19 +13,34 @@ export function resolveDemo(source) {
       src: demo.src,
       href: demo.href || null,
       label: demo.label || "Demo",
+      playbackRate: demo.playbackRate || 1,
     };
   }
   if (source.videoUrl) {
-    return { src: source.videoUrl, href: null, label: "Demo" };
+    return { src: source.videoUrl, href: null, label: "Demo", playbackRate: 1 };
   }
   return null;
 }
 
-/** Collect demos for timeline side media (one primary demo per source). */
+/** Normalize `demos: [...]` (all shown stacked in the modal), falling back to the single `demo`. */
+export function resolveDemos(source) {
+  if (!source || typeof source === "string") {
+    const single = resolveDemo(source);
+    return single ? [single] : [];
+  }
+  if (Array.isArray(source.demos) && source.demos.length > 0) {
+    const list = source.demos
+      .map((entry) => resolveDemo(typeof entry === "string" ? entry : { demo: entry }))
+      .filter(Boolean);
+    if (list.length) return list;
+  }
+  const single = resolveDemo(source);
+  return single ? [single] : [];
+}
+
+/** Collect demos for timeline side media. */
 export function collectProjectVideos(project) {
-  const demo = resolveDemo(project);
-  if (!demo) return [];
-  return [demo];
+  return resolveDemos(project);
 }
 
 function isLocalVideo(src) {
@@ -42,6 +57,8 @@ export default function HoverDemoVideo({
   url,
   src,
   href,
+  /** Video speed multiplier (e.g. 2 for a long screen recording). */
+  playbackRate = 1,
   title = "Demo",
   className = "",
   compact = false,
@@ -100,12 +117,13 @@ export default function HoverDemoVideo({
     if (!video || !autoPlay || !playbackSrc) return undefined;
     video.muted = true;
     const play = () => {
+      video.playbackRate = playbackRate;
       video.play().catch(() => {});
     };
     play();
     video.addEventListener("loadeddata", play);
     return () => video.removeEventListener("loadeddata", play);
-  }, [playbackSrc, autoPlay]);
+  }, [playbackSrc, autoPlay, playbackRate]);
 
   if (!mediaSrc) return null;
 
