@@ -3,7 +3,7 @@
   "email": "Akshatshahi2006@gmail.com",
   "headshot": "/assets/headshot.webp",
   "tagline": "Computer Vision, ML Systems and Inference",
-  "about": "I study how model architecture and GPU execution affect the cost of training object detectors and running virtual staining models on tissue slides.",
+  "about": "My interests span deep learning, computer vision, and ML systems. I’m especially interested in model architecture, compiler optimization, and efficient training and inference.",
   "links": [
     {
       "id": "email",
