@@ -73,7 +73,7 @@
       "features": [
         {
           "title": "Virtual H&E staining",
-          "description": "I evaluated a ResNet50 attention U-Net on infrared and visible-light images. Removing the 10 infrared channels raised LPIPS from 0.00182 to 0.00205 without reducing latency."
+          "description": "I evaluated a ResNet50/CBAM attention U-Net for virtual H&E staining using 10 infrared and 3 visible-light channels."
         },
         {
           "title": "Attention and decoder ablations",

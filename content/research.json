@@ -38,7 +38,7 @@
       "bullets": [
         {
           "label": "Virtual staining",
-          "text": "Evaluated a ResNet50/CBAM attention U-Net for 13-channel infrared and visible-light virtual H&E staining on 6,929 held-out patches. Removing the 10 infrared channels raised LPIPS from 0.00182 to 0.00205 without reducing latency."
+          "text": "Evaluated a ResNet50/CBAM attention U-Net for virtual H&E staining using 10 infrared and 3 visible-light channels."
         },
         {
           "label": "Model architecture",
