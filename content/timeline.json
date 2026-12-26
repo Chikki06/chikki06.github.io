@@ -10,12 +10,12 @@
     "summary": "GPA: 3.86 (Dean's List).",
     "cardLines": [
       "GPA 3.86 · Dean's List",
-      "ML Sys, Distributed Sys, Algorithms, HFT Technology, Sys Programming",
+      "ML Systems, Distributed Systems, Algorithms, HFT Technology, Systems Programming",
       "Data Structures, Abstract Linear Algebra, Computer Vision, Computer Architecture"
     ],
     "bullets": [
-      "Coursework: ML Sys, Distributed Sys, Algorithms, HFT Technology (C++), Sys Programming (C), Data Structures (C++), Abstract Linear Algebra, Computer Vision (Python), Computer Architecture",
-      "SP27: Advanced Performance Engineering, Compilers, Applied Parallel Programming (C++), Computer Sys Organization"
+      "Coursework: ML Systems, Distributed Systems, Algorithms, HFT Technology (C++), Systems Programming (C), Data Structures (C++), Abstract Linear Algebra, Computer Vision (Python), Computer Architecture",
+      "SP27: Programming Systems for Hardware Accelerators, Compilers, Applied Parallel Programming (C++), Computer Systems Organization"
     ],
     "tags": [
       "computer-science",
@@ -31,17 +31,16 @@
     "title": "Undergraduate Research Assistant (AI and Data subgroups)",
     "organization": "Chemical Imaging and Structures Laboratory, UIUC",
     "location": "Urbana, IL",
-    "summary": "FP16 TensorRT inference, edge deployment platform, and remote GPU transfer tooling for IR→H&E virtual staining.",
+    "summary": "I build models that turn 13-channel infrared and visible-light images into virtual H&E stains for tissue slides.",
     "cardLines": [
-      "FP16-native PyTorch/TensorRT pipeline with a custom CUDA CBAM plugin (77% speedup).",
-      "Containerized Flask/SQLite/Docker platform for edge inference and analysis (−99% end-to-end time).",
-      "Peer-to-peer TCP transfers to remote GPU clusters (10×); presented at AACR 2026."
+      "Virtual staining model runs 2.14× faster at similar perceptual quality.",
+      "FP16 TensorRT cut inference time by 75.4% across 239 slides.",
+      "On-site inference cut analysis turnaround by 99%. Presented at AACR 2026."
     ],
     "bullets": [
-      "Engineered an FP16-native inference pipeline in PyTorch and TensorRT, achieving a 77% speedup via op-fusion, optimized host-to-device transfers, and a custom CUDA CBAM plugin.",
-      "Deployed a containerized (Flask, SQLite, Docker) unified web platform enabling edge inference, visualization, and analysis — replacing manual scripts and cutting end-to-end time by 99%.",
-      "Accelerated large file transfers to remote GPU clusters by 10× with a peer-to-peer TCP socket application, bypassing high-latency SMB network drives.",
-      "Optimizations and platform presented at campus symposia and AACR 2026."
+      "Replaced CBAM with GCBlock and used depthwise-separable decoder convolutions. Latency fell from 46.6 to 21.7 ms per 1024 × 1024 patch at similar perceptual quality (2.14× faster).",
+      "Built an FP16 TensorRT pipeline with GPU preprocessing and asynchronous transfers to pinned memory. Inference took 75.4% less time than PyTorch FP32 across 239 matched slides.",
+      "Built a Docker and Flask platform for on-site inference that eliminated remote transfers and cut analysis turnaround by 99%, from days to minutes. Presented the work at AACR 2026."
     ],
     "demo": {
       "src": "/assets/remotegpu.webm",
@@ -52,7 +51,7 @@
     "detail": {
       "title": "CISL Inference Platform",
       "subtitle": "Chemical Imaging and Structures Laboratory · Beckman Institute",
-      "shortDescription": "Research + production pipeline for IR to H&E virtual staining: accelerated inference, edge deployment, and remote GPU transfer tooling.",
+      "shortDescription": "I tested virtual staining models on 6,929 held-out tissue patches and integrated TensorRT inference into the microscope acquisition workflow.",
       "links": [
         {
           "label": "Live Platform",
@@ -73,26 +72,38 @@
       ],
       "features": [
         {
-          "title": "FP16 TensorRT pipeline",
-          "description": "FP16-native inference in PyTorch and TensorRT with op-fusion, optimized host-to-device transfers, and a custom CUDA CBAM plugin — 77% speedup."
+          "title": "Virtual H&E staining",
+          "description": "I evaluated a ResNet50 attention U-Net on infrared and visible-light images. Removing the 10 infrared channels raised LPIPS from 0.00182 to 0.00205 without reducing latency."
         },
         {
-          "title": "Edge inference platform",
-          "description": "Containerized Flask/SQLite/Docker web platform for edge inference, visualization, and analysis; replaces manual scripts and cuts end-to-end time by 99%."
+          "title": "Attention and decoder ablations",
+          "description": "Replaced CBAM with GCBlock and used depthwise-separable decoder convolutions. Latency fell from 46.6 to 21.7 ms per 1024 × 1024 patch at similar perceptual quality (2.14× faster)."
         },
         {
-          "title": "Remote GPU transfers",
-          "description": "Peer-to-peer TCP socket application that accelerates large file transfers to remote GPU clusters by 10× versus high-latency SMB drives."
+          "title": "TensorRT profiling",
+          "description": "Nsight traced 98.8% of GPU kernel time to five fused kernels. Inserting 1 × 1 depthwise identity convolutions into the ONNX graph reduced latency from 1,690 to 20.94 ms without custom plugins."
         },
         {
-          "title": "Symposia & AACR 2026",
-          "description": "Optimizations and platform presented at campus symposia and AACR 2026."
+          "title": "CUDA attention plugin",
+          "description": "I implemented FP16 half2 reductions and tiled 7 × 7 convolutions for CBAM. At batch size 1, the plugin took 22.11 ms per patch versus 23.27 ms with stock Torch-TensorRT."
+        },
+        {
+          "title": "Live acquisition",
+          "description": "I connected native Windows C++ TensorRT to C#/.NET via P/Invoke so the model could process tissue images while the microscope acquired new data."
+        },
+        {
+          "title": "Edge inference",
+          "description": "Built a Docker and Flask platform for on-site inference that eliminated remote transfers and cut analysis turnaround by 99%, from days to minutes. Presented the work at AACR 2026."
         }
       ],
       "technologies": [
         "PyTorch",
+        "ONNX",
         "TensorRT",
         "CUDA",
+        "Nsight",
+        "C++",
+        "C#",
         "Flask",
         "SQLite",
         "Docker"
@@ -115,13 +126,13 @@
     "year": 2026,
     "dateLabel": "Oct 2026",
     "title": "Pathy",
-    "summary": "Ashby Prize Hackathon — voice-native, viewer-centric platform for pathologists to interact with pathology foundation models.",
+    "summary": "Led engineering of a whole-slide pathology viewer with AI and voice tools for the Ashby Prize Hackathon.",
     "intensity": "technical",
     "project": {
       "id": "pathy",
       "title": "Pathy",
       "subtitle": "Ashby Prize Hackathon · Team of 3 (CS + BioE)",
-      "shortDescription": "Voice-native whole-slide viewer that lets pathologists drive foundation-model tools by speech instead of Python scripts or chatbots.",
+      "shortDescription": "Pathologists can use voice commands to run segmentation, inspect tissue regions and annotate slides in a React viewer backed by 58 FastAPI routes.",
       "hasDetails": true,
       "links": [
         {
@@ -151,20 +162,24 @@
       ],
       "features": [
         {
-          "title": "Voice-native tool calling",
-          "description": "Granite 4.0-1B speech-to-text with clinical vocab biasing (0.017 WER) feeds Qwen3-4B-Instruct, which selects from a closed set of pathology tools; Kokoro-82M speaks results back."
+          "title": "23.9× faster case opening",
+          "description": "Memory-mapped overlays for 1.62 million nuclei cut server-side case-open latency from 830 to 34.8 ms and reduced process memory growth from 115 to 16 MB."
         },
         {
-          "title": "Whole-slide viewer first",
-          "description": "OpenSeadragon viewer keeps the full tissue front and center with segmentation overlays, region annotation boxes, automatic regions for review, and integrated case notes and reporting."
+          "title": "7.28× faster CellViT segmentation",
+          "description": "On a 3072 × 3072 test crop, skipping 588 blank tiles out of 900, increasing batch size from 16 to 48 and parallelizing CPU postprocessing cut runtime from 22.85 to 3.14 seconds. The new output placed a centroid within four mosaic pixels of 99.7% of baseline centroids."
         },
         {
-          "title": "Lightweight heads on frozen encoders",
-          "description": "Trained decoders and probes on frozen MUSK/CONCH features: CONCH 0.658 mIoU on BCSS breast segmentation, and MUSK + decoder within ~0.5% of fine-tuned CellViT on PanNuke."
+          "title": "Frozen encoder comparison",
+          "description": "On BCSS breast tissue segmentation, CONCH achieved 0.658 test mIoU versus 0.585 for MUSK across three segmentation head seeds. I used paired bootstrap analysis by region of interest."
         },
         {
-          "title": "Benchmarked robustness & STT",
-          "description": "Stress-tested probes under blur, scale shift, and context ablation, and compared seven speech-to-text engines on 36 synthetic pathology voice clips."
+          "title": "PathVQA controls",
+          "description": "On PathVQA, the model scored 0.806 macro-F1 using only the questions and 0.854 with images. The high question-only score revealed language bias in the benchmark."
+        },
+        {
+          "title": "Voice commands",
+          "description": "Granite transcribes clinical speech, Qwen3 selects a pathology tool and Kokoro reads the result aloud. I tested the app with pytest, Vitest and Playwright."
         }
       ],
       "technologies": [
@@ -177,7 +192,11 @@
         "CONCH",
         "Qwen3",
         "Granite",
-        "Kokoro"
+        "Kokoro",
+        "CellViT",
+        "pytest",
+        "Vitest",
+        "Playwright"
       ],
       "demo": {
         "src": "/assets/pathy-live.webm",
@@ -212,18 +231,77 @@
     ]
   },
   {
+    "id": "2026-detr",
+    "type": "project",
+    "year": 2026,
+    "dateLabel": "Aug 2026 – Present",
+    "title": "Compiler-Aware Bucketing for Multi-Scale DETR Training",
+    "summary": "Reduced RF-DETR training time by 12.6–25.3% on COCO and VisDrone using three object-aware resolutions, matcher bucketing and CUDA Graphs.",
+    "intensity": "technical",
+    "project": {
+      "id": "detr",
+      "title": "Compiler-Aware Bucketing for Multi-Scale DETR Training",
+      "subtitle": "ML Systems Research · With Rami Nasser",
+      "shortDescription": "Changing image sizes and object counts can trigger recompilation during RF-DETR training. We tested how much time we could save by reusing compiled code across batches.",
+      "hasDetails": true,
+      "links": [
+        {
+          "label": "Read paper (PDF)",
+          "url": "/pdfs/DETR.pdf"
+        }
+      ],
+      "tags": [
+        "RF-DETR",
+        "torch.compile",
+        "Triton",
+        "CUDA Graphs"
+      ],
+      "features": [
+        {
+          "title": "Resolution bucketing",
+          "description": "I developed two policies for mapping 11 training resolutions to fewer sizes. One minimizes Wasserstein-1 distance between image-area distributions. The other uses the areas of labeled objects."
+        },
+        {
+          "title": "Matcher capacity bucketing",
+          "description": "Padding matching matrices to shared capacities let batches with different object counts reuse compiled code. On COCO Nano, this reduced distinct Triton matching kernels from 196 to 15."
+        },
+        {
+          "title": "25.5% less time per step on COCO",
+          "description": "With all 11 resolutions, static compilation, matcher bucketing and CUDA Graph replay cut mean step time from 102.5 to 76.4 ms versus eager execution over the final 5,000 steps on RF-DETR Nano."
+        },
+        {
+          "title": "Training time and accuracy",
+          "description": "With three object-aware resolutions, matcher bucketing and CUDA Graphs, Nano and Small trained in 12.6–25.3% less time than the 11-resolution eager baseline across COCO and VisDrone. Average precision fell by 0.07–0.43 points."
+        }
+      ],
+      "technologies": [
+        "PyTorch",
+        "TorchDynamo",
+        "Inductor",
+        "Triton",
+        "CUDA Graphs"
+      ]
+    },
+    "tags": [
+      "research",
+      "ml",
+      "vision",
+      "systems"
+    ]
+  },
+  {
     "id": "2026-hft-arbitrage",
     "type": "project",
     "year": 2026,
     "dateLabel": "Jan 2026 – May 2026",
-    "title": "ETF Data Pipeline",
-    "summary": "End-to-end C++/Python pipeline processing 100GB+ of exchange market data for quantitative backtesting.",
+    "title": "High-Performance Market-Data Pipeline",
+    "summary": "Led four developers building C++ feed processors for CME and NASDAQ and a historical ETF holdings pipeline in ArcticDB.",
     "intensity": "technical",
     "project": {
       "id": "etf-pipeline",
-      "title": "ETF Data Pipeline",
-      "subtitle": "Group Lead · IE 421 HFT",
-      "shortDescription": "Directed a 4-person team building holdings scrapers and zero-copy CME/NASDAQ parsers for Strategy Studio-ready L2 books.",
+      "title": "High-Performance Market-Data Pipeline",
+      "subtitle": "Team Lead · IE 421 HFT",
+      "shortDescription": "We benchmarked C++ market-data processors against Python over three runs and verified byte-identical outputs.",
       "hasDetails": true,
       "links": [
         {
@@ -240,16 +318,20 @@
       ],
       "features": [
         {
-          "title": "Team-led pipeline",
-          "description": "Directed a 4-person team to architect an end-to-end C++/Python pipeline processing 100GB+ of historical exchange market data for quantitative trading backtesting."
+          "title": "2.05× faster CME book reconstruction",
+          "description": "A reusable 64 KiB buffer and piped ZSTD/PCAP ingestion let us decode CME SBE messages in place. Reconstructing L2 books and writing CSVs took 12.67 seconds in C++ versus 26.03 in Python on the same capture."
         },
         {
-          "title": "Holdings → ArcticDB",
-          "description": "Scrapers using issuer sites and Bloomberg APIs extract 10 years of ETF constituent records into ArcticDB, with HHI metrics on a real-time analytics dashboard."
+          "title": "168× faster NASDAQ ITCH aggregation",
+          "description": "Aggregating 335,000 ticks took 0.71 seconds in C++ versus 118.43 seconds in Python, using about one-eighth as much memory."
         },
         {
-          "title": "Zero-copy parsers",
-          "description": "CME Globex and NASDAQ ITCH parsers with on-the-fly ZSTD decompression and static buffers: 2.4 sec/GB order-book reconstruction (239× faster than Python)."
+          "title": "Ten years of holdings for 528 ETFs",
+          "description": "Built resumable ingestion from Bloomberg and iShares into ArcticDB with content-hash sampling, recovery and concentration analytics."
+        },
+        {
+          "title": "CSV formatting costs",
+          "description": "Compared full output, discarded output and count-only runs. C++ was 8.91× faster than Python for CME decoding and book updates alone."
         }
       ],
       "technologies": [
@@ -259,7 +341,8 @@
         "ZSTD",
         "CME Globex",
         "NASDAQ ITCH",
-        "Bloomberg API"
+        "Bloomberg API",
+        "libpcap"
       ],
       "demo": {
         "src": "/assets/etf.webm",
@@ -279,13 +362,13 @@
     "year": 2026,
     "dateLabel": "Mar 2026",
     "title": "Synapse",
-    "summary": "HackIllinois — 1st of 678 Best General Hack & Best Use of Cloudflare. Voice-driven beta testing with live sandboxes.",
+    "summary": "Built voice-driven AI coding agents in Cloudflare sandboxes. Won Best General Hack (1st of 678) and Best Use of Cloudflare at HackIllinois.",
     "intensity": "technical",
     "project": {
       "id": "synapse",
       "title": "Synapse",
       "subtitle": "HackIllinois · 1st of 678 · Best General Hack & Best Use of Cloudflare",
-      "shortDescription": "Personalized Cloudflare sandboxes capture real-time emotion telemetry with Hume AI into ConvexDB, updating the UI via voice feedback.",
+      "shortDescription": "Synapse turns spoken feedback from beta testers into code changes and GitHub pull requests.",
       "hasDetails": true,
       "links": [
         {
@@ -302,12 +385,12 @@
       ],
       "features": [
         {
-          "title": "Edge sandboxes",
-          "description": "Provisioned personalized Cloudflare sandboxes capturing real-time emotion telemetry with Hume AI into ConvexDB, updating the UI instantly via voice feedback."
+          "title": "Coding agents with persistent context",
+          "description": "Each tester gets a Cloudflare sandbox where the agent retains context across feedback sessions and automates GitHub pull requests."
         },
         {
-          "title": "Voice + prompt refinement",
-          "description": "Integrated ElevenLabs TTS/STT and prompt-refinement pipelines using Gemini."
+          "title": "Voice feedback",
+          "description": "Integrated ElevenLabs speech recognition and synthesis with Gemini prompt refinement. Hume AI captures emotion signals and Convex stores the feedback."
         }
       ],
       "technologies": [
@@ -339,15 +422,23 @@
     "location": "UIUC",
     "cardLines": [
       "Treasurer · Philosophy Club",
-      "Weekly open-forum meetings on ethics and AI alignment."
+      "Weekly Socratic seminars on friendship, reminiscence and loyalty."
     ],
     "bullets": [
-      "Facilitated weekly open-forum meetings on ethics, AI alignment, and related topics."
+      "Facilitate weekly Socratic seminars on topics including friendship, reminiscence and loyalty."
     ],
     "links": [
       {
-        "label": "Friendship talk",
-        "url": "https://docs.google.com/presentation/d/1CpV94w-TsHhXHTX07ijKDcQniKBuesQEzMnIMD-YIz4/edit?usp=drivesdk"
+        "label": "Friendship",
+        "url": "https://docs.google.com/presentation/d/1CpV94w-TsHhXHTX07ijKDcQniKBuesQEzMnIMD-YIz4/edit"
+      },
+      {
+        "label": "Reminiscence",
+        "url": "https://docs.google.com/presentation/d/1Pjpm5ORV2s5wFg8FwyQtl40kFSfnHRzTGf5aE1-J898/edit"
+      },
+      {
+        "label": "Loyalty",
+        "url": "https://docs.google.com/presentation/d/1I-EAFAhgFrxbXlQ5A10wTYCXcwoCuoBWso5LOTC_kvE/edit"
       }
     ],
     "tags": [
@@ -509,7 +600,7 @@
       "features": [
         {
           "title": "LAN multiplayer",
-          "description": "WebSocket server-client infrastructure with tokio-tungstenite for play over local network."
+          "description": "Built asynchronous multiplayer networking in Rust with Tokio and WebSockets for games over a local network."
         },
         {
           "title": "Desktop UI + game logic",

@@ -167,25 +167,31 @@ export default function ResearchPage() {
 
         <section className="mt-10">
           <SectionTitle>Selected Research Projects</SectionTitle>
-          {research.projects.map((project) => (
-            <article key={project.title} className="mt-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-base font-semibold">
-                  {project.title}
-                  {project.meta ? (
-                    <span className="font-normal text-neutral-400"> | {project.meta}</span>
-                  ) : null}
-                </h3>
-                <span className="font-mono text-xs text-neutral-400">{project.date}</span>
-              </div>
-              <BulletList items={project.bullets} />
-              {project.url ? (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <OutboundLink link={{ label: "Repo", url: project.url }} compact />
+          {research.projects.map((project) => {
+            const projectLinks = project.links ??
+              (project.url ? [{ label: "Repo", url: project.url }] : []);
+            return (
+              <article key={project.title} className="mt-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-base font-semibold">
+                    {project.title}
+                    {project.meta ? (
+                      <span className="font-normal text-neutral-400"> | {project.meta}</span>
+                    ) : null}
+                  </h3>
+                  <span className="font-mono text-xs text-neutral-400">{project.date}</span>
                 </div>
-              ) : null}
-            </article>
-          ))}
+                <BulletList items={project.bullets} />
+                {projectLinks.length > 0 ? (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {projectLinks.map((link) => (
+                      <OutboundLink key={link.url} link={link} compact />
+                    ))}
+                  </div>
+                ) : null}
+              </article>
+            );
+          })}
         </section>
 
         <section className="mt-10 mb-6">

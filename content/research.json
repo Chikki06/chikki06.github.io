@@ -3,7 +3,7 @@
   "email": "Akshatshahi2006@gmail.com",
   "headshot": "/assets/headshot.webp",
   "tagline": "Computer Vision, ML Systems and Inference",
-  "about": "I work on computer vision and the systems that train and serve them: architecture tradeoffs, compiler-aware training, and efficient inference.",
+  "about": "I study how model architecture and GPU execution affect the cost of training object detectors and running virtual staining models on tissue slides.",
   "links": [
     {
       "id": "email",
@@ -26,8 +26,8 @@
     "degree": "B.S. in Computer Science, Mathematics minor",
     "date": "Expected May 2028",
     "gpa": "GPA: 3.86 (Dean's List)",
-    "coursework": "ML Sys, Distributed Sys, Algorithms, HFT Technology (C++), Sys Programming (C), Data Structures (C++), Abstract Linear Algebra, Computer Vision (Python), Computer Architecture",
-    "upcoming": "SP27: Advanced Performance Engineering, Compilers, Applied Parallel Programming (C++), Computer Sys Organization"
+    "coursework": "ML Systems, Distributed Systems, Algorithms, HFT Technology (C++), Systems Programming (C), Data Structures (C++), Abstract Linear Algebra, Computer Vision (Python), Computer Architecture",
+    "upcoming": "SP27: Programming Systems for Hardware Accelerators, Compilers, Applied Parallel Programming (C++), Computer Systems Organization"
   },
   "researchExperience": [
     {
@@ -37,24 +37,36 @@
       "date": "Sep 2024 – Present",
       "bullets": [
         {
-          "label": "Train-time architecture optimizations",
-          "text": "Conducted ablation studies across attention mechanisms and backbones (convolutional ResNet/ConvNeXt, and transformer-based Restormer/SwinGAN) to optimize for inference latency, identifying a 1.8× faster Pareto-optimal configuration."
+          "label": "Virtual staining",
+          "text": "Evaluated a ResNet50/CBAM attention U-Net for 13-channel infrared and visible-light virtual H&E staining on 6,929 held-out patches. Removing the 10 infrared channels raised LPIPS from 0.00182 to 0.00205 without reducing latency."
         },
         {
-          "label": "Post-training optimizations",
-          "text": "Engineered an FP16-native inference pipeline in PyTorch and TensorRT, achieving a 77% speedup via op-fusion, optimized host-to-device memory transfers, and a custom CUDA plugin."
+          "label": "Model architecture",
+          "text": "Replaced CBAM with GCBlock and used depthwise-separable decoder convolutions. Latency fell from 46.6 to 21.7 ms per 1024 × 1024 patch at similar perceptual quality (2.14× faster)."
         },
         {
-          "label": "Edge compute deployment",
-          "text": "Deployed the localized architecture into a containerized (Flask, SQLite, Docker) web platform, eliminating remote SMB file-transfer bottlenecks and cutting end-to-end analysis time by 99%.",
+          "label": "GPU inference",
+          "text": "Built an FP16 TensorRT pipeline with GPU preprocessing and asynchronous transfers to pinned memory. Inference took 75.4% less time than PyTorch FP32 across 239 matched slides."
+        },
+        {
+          "label": "Kernel profiling",
+          "text": "Nsight traced 98.8% of GPU kernel time to five fused kernels. Inserting 1 × 1 depthwise identity convolutions into the ONNX graph reduced latency from 1,690 to 20.94 ms without custom plugins."
+        },
+        {
+          "label": "Edge deployment",
+          "text": "Built a Docker and Flask platform for on-site inference that eliminated remote transfers and cut analysis turnaround by 99%, from days to minutes. Presented the work at AACR 2026.",
           "links": [
             {
-              "label": "Demo",
+              "label": "Inference Demo",
               "url": "https://www.youtube.com/watch?v=wMGiFxNXJyw"
             },
             {
-              "label": "Platform",
+              "label": "Live Platform",
               "url": "https://cisl-inference.beckman.illinois.edu/"
+            },
+            {
+              "label": "Poster",
+              "url": "/pdfs/cgdposter.pdf"
             }
           ]
         }
@@ -63,17 +75,44 @@
   ],
   "projects": [
     {
-      "title": "Compiler-Aware Resolution Bucketing for DETR Models",
-      "meta": "ML Sys",
+      "title": "Compiler-Aware Bucketing for Multi-Scale DETR Training",
+      "meta": "ML Systems",
       "date": "Aug 2026 – Present",
       "bullets": [
-        "Investigating torch.compile shape-specialization overheads during dynamic multi-scale training for modern DETR-style multimodal vision detectors.",
-        "Designed a static resolution-bucketing policy minimizing Wasserstein-1 pixel-area distortion, cutting graph compilation latency and reducing training wall-time by 40% on COCO without sacrificing AP."
+        "Developed Wasserstein-1 and object-aware resolution bucketing for RF-DETR with Rami Nasser. We evaluated Nano and Small on COCO and VisDrone across three paired seeds per model and dataset.",
+        "On COCO Nano, matcher capacity bucketing reduced distinct Triton matching kernels from 196 to 15. With static compilation and CUDA Graph replay at all 11 resolutions, the final 5,000 steps averaged 76.4 ms each versus 102.5 ms in eager mode (25.5% less time).",
+        "With three object-aware resolutions, matcher bucketing and CUDA Graphs, total training time fell by 12.6–25.3% versus eager training at 11 resolutions. The final 5,000 steps took 21–27% less time, with a 0.07–0.43 point drop in average precision."
+      ],
+      "links": [
+        {
+          "label": "Read paper (PDF)",
+          "url": "/pdfs/DETR.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Pathy",
+      "meta": "Computational Pathology",
+      "date": "Oct 2026",
+      "bullets": [
+        "On BCSS breast tissue segmentation, CONCH achieved 0.658 test mIoU versus 0.585 for MUSK across three segmentation head seeds. I used paired bootstrap analysis by region of interest.",
+        "On PathVQA, the model scored 0.806 macro-F1 using only the questions and 0.854 with images. The high question-only score revealed language bias in the benchmark.",
+        "Accelerated CellViT segmentation 7.28× on a 3072 × 3072 crop by skipping 588 blank tiles, increasing batch size and parallelizing CPU postprocessing. Of the baseline centroids, 99.7% had a neighbor within four mosaic pixels."
+      ],
+      "links": [
+        {
+          "label": "Poster",
+          "url": "/pdfs/pathy.pdf"
+        },
+        {
+          "label": "Prostate Demo",
+          "url": "https://youtu.be/_ttwiZAfp1Y"
+        }
       ]
     }
   ],
   "skills": {
-    "languages": "Python, C, C++, JavaScript, Rust, SQL, HTML, CSS",
-    "technologies": "PyTorch, TensorRT, CUDA, Slurm, Docker, Linux, CI/CD, React"
+    "languages": "Python, C++, CUDA C++, C, Rust, SQL, TypeScript, JavaScript",
+    "technologies": "PyTorch, Triton, TensorRT, ONNX Runtime, Nsight, Slurm, Linux, Docker, CMake, React, FastAPI, Flask, SQLite, GitHub Actions"
   }
 }

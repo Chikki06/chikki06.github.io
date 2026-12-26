@@ -20,7 +20,7 @@
     }
   ],
   "skills": {
-    "languages": "Python, C, C++, JavaScript, Rust, SQL, HTML, CSS",
-    "technologies": "PyTorch, TensorRT, CUDA, Slurm, Docker, Linux, CI/CD, Flask, React"
+    "languages": "Python, C++, CUDA C++, C, Rust, SQL, TypeScript, JavaScript",
+    "technologies": "PyTorch, Triton, TensorRT, ONNX Runtime, Nsight, Slurm, Linux, Docker, CMake, React, FastAPI, Flask, SQLite, GitHub Actions"
   }
 }

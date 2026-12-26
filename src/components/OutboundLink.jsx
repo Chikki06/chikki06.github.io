@@ -59,7 +59,7 @@ export default function OutboundLink({
   const { label, Icon } = resolveLinkPresentation(link);
   const pad = compact ? "px-2 py-1 text-sm" : "px-3 py-2 text-sm";
   const url = String(link.url);
-  const isInternal = url.startsWith("/") && !url.startsWith("//");
+  const isInternal = url.startsWith("/") && !url.startsWith("//") && !url.startsWith("/pdfs/");
 
   return (
     <a
